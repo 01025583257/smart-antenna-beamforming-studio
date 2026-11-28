@@ -51,6 +51,51 @@ input,textarea,[data-baseweb="select"] { font-size:1.15rem !important; }
 [data-testid="stExpander"] { border:1px solid #394d70 !important; border-radius:14px !important; background:rgba(17,25,44,.65); }
 .plotly .xtick text,.plotly .ytick text,.plotly .angularaxis text,.plotly .radialaxis text { font-size:17px !important; }
 
+
+/* FINAL WIDGET CONTRAST FIX — Streamlit/BaseWeb controls */
+[data-testid="stSelectbox"] [data-baseweb="select"],
+[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stMultiSelect"] [data-baseweb="select"],
+[data-testid="stMultiSelect"] [data-baseweb="select"] > div,
+[data-testid="stNumberInput"] input,
+[data-testid="stTextInput"] input,
+[data-testid="stTextArea"] textarea {
+  background:#111d39 !important; color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important; border:1px solid #718bc5 !important;
+}
+[data-testid="stSelectbox"] [data-baseweb="select"] *,
+[data-testid="stMultiSelect"] [data-baseweb="select"] *,
+[data-baseweb="select"] [role="combobox"],
+[data-baseweb="select"] [role="combobox"] * {
+  color:#ffffff !important; -webkit-text-fill-color:#ffffff !important;
+  background-color:transparent !important;
+}
+[data-baseweb="popover"], [data-baseweb="popover"] *,
+[role="listbox"], [role="listbox"] *, [role="option"] {
+  background:#142344 !important; color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+}
+[data-testid="stSlider"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stWidgetLabel"] *,
+[data-testid="stWidgetLabel"] p { color:#ffffff !important; }
+[data-testid="stSidebar"] [data-testid="stSelectbox"] svg { fill:#ffffff !important; }
+.stApp [data-testid="stMainBlockContainer"] { padding-top:1.2rem; }
+.launch-shell { position:relative; overflow:hidden; border:1px solid rgba(91,220,255,.55); border-radius:30px; padding:34px 30px 28px; background:radial-gradient(circle at 50% 42%,rgba(24,107,151,.34),transparent 38%),linear-gradient(145deg,#111b3a,#080e20 65%,#101d3b); box-shadow:0 20px 70px rgba(0,0,0,.42),0 0 50px rgba(37,220,255,.10); text-align:center; }
+.launch-kicker { color:#63f3ff; font:800 12px Inter,sans-serif; letter-spacing:.28em; }
+.launch-title { color:#fff; font:800 clamp(27px,4vw,48px) 'Space Grotesk',sans-serif; margin:12px 0 4px; text-shadow:0 0 28px rgba(63,220,255,.24); }
+.launch-sub { color:#d7e7ff; font:500 14px Inter,sans-serif; letter-spacing:.08em; }
+.antenna-stage { height:340px; display:flex; align-items:center; justify-content:center; perspective:900px; margin:4px auto 0; }
+.antenna-3d { position:relative; width:210px; height:270px; transform-style:preserve-3d; animation:antennaTurn 9s linear infinite; }
+.antenna-mast { position:absolute; left:103px; top:30px; width:5px; height:220px; border-radius:8px; background:linear-gradient(90deg,#607caa,#f4ffff,#1f8dbd); box-shadow:0 0 14px #48eaff,0 0 35px rgba(54,225,255,.55); }
+.antenna-base { position:absolute; left:62px; bottom:0; width:88px; height:18px; border-radius:50%; background:radial-gradient(ellipse,#9dfaff,#1b5f9e 55%,#101b39 75%); box-shadow:0 0 25px #35dcff; }
+.antenna-arm { position:absolute; left:43px; width:125px; height:4px; border-radius:8px; background:linear-gradient(90deg,#b56cff,#55f6ff,#b56cff); box-shadow:0 0 13px #55eaff; }
+.antenna-arm.a1 { top:65px; transform:rotate(-18deg); } .antenna-arm.a2 { top:115px; transform:rotate(18deg); } .antenna-arm.a3 { top:165px; transform:rotate(-18deg); }
+.antenna-node { position:absolute; width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 12px #4ff6ff,0 0 25px #4ff6ff; }
+.antenna-node.n1 {left:38px;top:59px}.antenna-node.n2 {right:34px;top:59px}.antenna-node.n3 {left:38px;top:109px}.antenna-node.n4 {right:34px;top:109px}.antenna-node.n5 {left:38px;top:159px}.antenna-node.n6 {right:34px;top:159px}
+.rf-ring { position:absolute; left:50%; top:50%; width:270px;height:270px; border:1px solid rgba(69,227,255,.4); border-radius:50%; transform:translate(-50%,-50%) rotateX(72deg); box-shadow:0 0 22px rgba(54,220,255,.12),inset 0 0 22px rgba(54,220,255,.08); }
+.rf-ring.r2 { width:340px;height:340px; transform:translate(-50%,-50%) rotateX(72deg) rotateZ(35deg); border-color:rgba(176,105,255,.25); }
+@keyframes antennaTurn { 0%{transform:rotateY(0deg) rotateX(7deg)} 100%{transform:rotateY(360deg) rotateX(7deg)} }
+
 /* COSMIC RF LAB — high contrast readability layer */
 .stApp { background: radial-gradient(ellipse at 12% 0%, #22285b 0%, #101a38 42%, #080d1d 100%) !important; color:#ffffff !important; }
 [data-testid="stSidebar"] { background:linear-gradient(180deg,#18264a 0%,#101a35 100%) !important; }
@@ -176,6 +221,35 @@ def plot_layout(fig, height=500):
                     title=dict(font=dict(size=25,color="#ffffff")))
     return fig
 
+# ------------------------------ Launch screen ------------------------------
+if "studio_started" not in st.session_state:
+    st.session_state.studio_started = False
+
+if not st.session_state.studio_started:
+    st.markdown("""
+    <div class="launch-shell">
+      <div class="launch-kicker">COSMIC RF LAB · ENGINEERING SIMULATOR</div>
+      <div class="launch-title">SMART ANTENNA &amp; BEAMFORMING STUDIO</div>
+      <div class="launch-sub">ARRAY DESIGN  ·  BEAM STEERING  ·  RF VISUALIZATION</div>
+      <div class="antenna-stage">
+        <div class="rf-ring"></div><div class="rf-ring r2"></div>
+        <div class="antenna-3d">
+          <div class="antenna-mast"></div><div class="antenna-base"></div>
+          <div class="antenna-arm a1"></div><div class="antenna-arm a2"></div><div class="antenna-arm a3"></div>
+          <div class="antenna-node n1"></div><div class="antenna-node n2"></div>
+          <div class="antenna-node n3"></div><div class="antenna-node n4"></div>
+          <div class="antenna-node n5"></div><div class="antenna-node n6"></div>
+        </div>
+      </div>
+    </div>
+    """, unsafe_allow_html=True)
+    _, launch_col, _ = st.columns([1,1.2,1])
+    with launch_col:
+        if st.button("✦  START SIMULATION  ✦", use_container_width=True, key="launch_studio"):
+            st.session_state.studio_started = True
+            st.rerun()
+    st.stop()
+
 # ------------------------------ Sidebar ------------------------------
 with st.sidebar:
     st.markdown("## Array setup")
@@ -229,7 +303,7 @@ st.markdown(f"""
 <div class="hero">
 <div class="hero-kicker">COSMIC RF LAB  /  ANTENNA SIMULATION</div>
 <div class="hero-title">Smart Antenna & Beamforming Studio</div>
-<p class="hero-copy">Antenna array explorer • beam steering • interference control • adaptive signal processing</p>
+
 </div>
 """, unsafe_allow_html=True)
 
@@ -241,10 +315,10 @@ m2.metric("Pattern peak", f"{peak_az:.1f}°")
 m3.metric("Idealized array factor gain", f"{array_gain_est_db:.1f} dB")
 m4.metric("Link margin estimate", f"{link_margin_db:.1f} dB", help="Estimated receive power minus selected receiver sensitivity.")
 
-st.markdown("<p class='section-intro'>Use the controls on the left to change the array and observe how the radiation pattern and link estimate respond.</p>", unsafe_allow_html=True)
+
 
 # Tabs
-T1,T2,T3,T4,T5,T6 = st.tabs(["Radiation pattern", "Beam & interference", "Array geometry", "Adaptive cancellation", "Results & guide", "3D Space Lab"])
+T1,T2,T3,T4,T5,T6 = st.tabs(["📡 Radiation pattern", "🎯 Beam & interference", "🧩 Array geometry", "🛡️ Adaptive cancellation", "📊 Results", "🌌 3D Space Lab"])
 
 with T1:
     st.subheader("Radiation pattern")
@@ -279,13 +353,13 @@ with T1:
     Z3 = radius3*np.sin(np.deg2rad(EL3.ravel()))
     surface = go.Surface(x=X3.reshape(AZ3.shape),y=Y3.reshape(AZ3.shape),z=Z3.reshape(AZ3.shape),
                        surfacecolor=db3.reshape(AZ3.shape),colorscale=[[0,"#171d43"],[0.18,"#4432a8"],[0.40,"#9b35e8"],[0.62,"#ed3ab6"],[0.82,"#168fff"],[1,"#54fff0"]],
-                       cmin=-40,cmax=0,opacity=.94,showscale=True,colorbar=dict(title="Relative dB",tickfont=dict(size=16),titlefont=dict(size=17)),
+                       cmin=-40,cmax=0,opacity=.94,showscale=True,colorbar=dict(title=dict(text="Relative dB",font=dict(size=17)),tickfont=dict(size=16)),
                        hovertemplate="Relative level: %{surfacecolor:.1f} dB<extra></extra>")
     fig3=go.Figure(surface)
     fig3.update_layout(title="Interactive 3D normalized array-factor surface",scene=dict(
-        bgcolor="#0b1325",xaxis=dict(title="X",backgroundcolor="#0b1325",gridcolor="#354968",tickfont=dict(size=18,color="#ffffff"),titlefont=dict(size=21,color="#ffffff")),
-        yaxis=dict(title="Y",backgroundcolor="#0b1325",gridcolor="#354968",tickfont=dict(size=18,color="#ffffff"),titlefont=dict(size=21,color="#ffffff")),
-        zaxis=dict(title="Z",backgroundcolor="#0b1325",gridcolor="#354968",tickfont=dict(size=18,color="#ffffff"),titlefont=dict(size=21,color="#ffffff")),
+        bgcolor="#0b1325",xaxis=dict(title=dict(text="X",font=dict(size=21,color="#ffffff")),backgroundcolor="#0b1325",gridcolor="#354968",tickfont=dict(size=18,color="#ffffff")),
+        yaxis=dict(title=dict(text="Y",font=dict(size=21,color="#ffffff")),backgroundcolor="#0b1325",gridcolor="#354968",tickfont=dict(size=18,color="#ffffff")),
+        zaxis=dict(title=dict(text="Z",font=dict(size=21,color="#ffffff")),backgroundcolor="#0b1325",gridcolor="#354968",tickfont=dict(size=18,color="#ffffff")),
         aspectmode="cube",camera=dict(eye=dict(x=1.45,y=1.5,z=1.1)),),margin=dict(l=8,r=8,t=60,b=8),
         paper_bgcolor="rgba(0,0,0,0)",font=dict(color="#f4f7ff",size=18),height=720)
     st.plotly_chart(fig3,use_container_width=True)
@@ -381,18 +455,22 @@ with T6:
     with left3d:
         st.markdown("### Antenna element structure")
         fig_elements = go.Figure()
+        # Feed spine and element markers make the array structure easier to read.
+        if geometry == "ULA":
+            fig_elements.add_trace(go.Scatter3d(x=positions[:,0], y=positions[:,1], z=positions[:,2],
+                mode="lines", line=dict(color="#7894c7", width=5), name="Array axis"))
         fig_elements.add_trace(go.Scatter3d(
             x=positions[:,0], y=positions[:,1], z=positions[:,2],
             mode="markers+text", text=[f"E{i+1}" for i in range(len(positions))],
             textposition="top center", textfont=dict(size=15,color="#ffffff"),
-            marker=dict(size=8,color=np.arange(len(positions)),colorscale=[[0,"#35f4ff"],[.5,"#b45cff"],[1,"#ff5fc8"]],
+            marker=dict(size=9,color=np.arange(len(positions)),colorscale=[[0,"#35f4ff"],[.5,"#b45cff"],[1,"#ff5fc8"]],
                         line=dict(color="#ffffff",width=1.5),opacity=1),
             name="Radiating elements"))
         fig_elements.update_layout(height=650, paper_bgcolor="rgba(0,0,0,0)",
             font=dict(color="#ffffff",size=18), margin=dict(l=0,r=0,t=65,b=0),
-            scene=dict(bgcolor="#0b1530",xaxis=dict(title="X (λ)",backgroundcolor="#0b1530",gridcolor="#40557f",tickfont=dict(size=16,color="#ffffff"),titlefont=dict(size=20,color="#ffffff")),
-                       yaxis=dict(title="Y (λ)",backgroundcolor="#0b1530",gridcolor="#40557f",tickfont=dict(size=16,color="#ffffff"),titlefont=dict(size=20,color="#ffffff")),
-                       zaxis=dict(title="Z (λ)",backgroundcolor="#0b1530",gridcolor="#40557f",tickfont=dict(size=16,color="#ffffff"),titlefont=dict(size=20,color="#ffffff")),
+            scene=dict(bgcolor="#0b1530",xaxis=dict(title=dict(text="X (λ)",font=dict(size=20,color="#ffffff")),backgroundcolor="#0b1530",gridcolor="#40557f",tickfont=dict(size=16,color="#ffffff")),
+                       yaxis=dict(title=dict(text="Y (λ)",font=dict(size=20,color="#ffffff")),backgroundcolor="#0b1530",gridcolor="#40557f",tickfont=dict(size=16,color="#ffffff")),
+                       zaxis=dict(title=dict(text="Z (λ)",font=dict(size=20,color="#ffffff")),backgroundcolor="#0b1530",gridcolor="#40557f",tickfont=dict(size=16,color="#ffffff")),
                        aspectmode="data",camera=dict(eye=dict(x=1.5,y=1.5,z=1.2))))
         st.plotly_chart(fig_elements,use_container_width=True)
     with right3d:
@@ -410,7 +488,7 @@ with T6:
         zz=(radius*np.sin(np.deg2rad(EV.ravel()))).reshape(AV.shape)
         surf=go.Figure(go.Surface(x=xx,y=yy,z=zz,surfacecolor=db.reshape(AV.shape),
             colorscale=[[0,"#171d43"],[.18,"#4432a8"],[.40,"#9b35e8"],[.62,"#ed3ab6"],[.82,"#168fff"],[1,"#54fff0"]],
-            cmin=-40,cmax=0,opacity=.97,colorbar=dict(title="dB",tickfont=dict(size=16,color="#ffffff"),titlefont=dict(size=18,color="#ffffff")),
+            cmin=-40,cmax=0,opacity=.97,colorbar=dict(title=dict(text="dB",font=dict(size=18,color="#ffffff")),tickfont=dict(size=16,color="#ffffff")),
             hovertemplate="Relative response: %{surfacecolor:.1f} dB<extra></extra>"))
         surf.update_layout(height=650,paper_bgcolor="rgba(0,0,0,0)",font=dict(color="#ffffff",size=18),
             margin=dict(l=0,r=0,t=65,b=0),scene=dict(bgcolor="#0b1530",xaxis=dict(title="X",gridcolor="#40557f",tickfont=dict(size=15,color="#ffffff")),
